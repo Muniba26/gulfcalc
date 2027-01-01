@@ -1,0 +1,35 @@
+{
+  "name": "GulfCalc — UAE & Saudi Calculators",
+  "short_name": "GulfCalc",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4faf8",
+  "theme_color": "#0b7a68",
+  "lang": "en",
+  "categories": [
+    "finance",
+    "productivity",
+    "utilities"
+  ],
+  "description": "Free English and Arabic calculators for UAE and Saudi Arabia.",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Gratuity",
+      "url": "/#gratuity"
+    },
+    {
+      "name": "VAT",
+      "url": "/#vat"
+    }
+  ]
+}
