@@ -47,7 +47,7 @@ for slug,(t,b) in legal.items():
     urls.append(f"{BASE}/{slug}/")
 open(os.path.join(ROOT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f"<url><loc>{u}</loc><changefreq>monthly</changefreq></url>" for u in urls)+"\n</urlset>\n")
 open(os.path.join(ROOT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
-open(os.path.join(ROOT,"sw.js"),"w").write("""const C='gulfcalc-v2';const A=['/','/manifest.webmanifest','/privacy/','/terms/','/contact/'];
+open(os.path.join(ROOT,"sw.js"),"w").write("""const C='gulfcalc-v3';const A=['/','/manifest.webmanifest','/privacy/','/terms/','/contact/'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(C).then(x=>x.put(e.request,c));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('/'))))});

@@ -1060,6 +1060,11 @@ body.kb-open .phone .sticky-result{display:none!important}
 .dl-btn{border:0;border-radius:15px;min-height:58px;padding:12px 10px;background:#fff;color:#063f35;font-weight:800;font-size:.98rem;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18)}
 .dl-btn.gold{background:linear-gradient(140deg,#fbbf24,#f59e0b);color:#3a2403}
 .dl-btn svg{width:21px;height:21px;flex:0 0 auto}
+.share-wa{width:100%;margin-top:10px;border:0;border-radius:15px;min-height:56px;padding:12px 14px;background:#128c7e;color:#fff;font-weight:800;font-size:1rem;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18);text-decoration:none}
+.share-wa:active{transform:scale(.99)}
+.share-wa svg{width:22px;height:22px;flex:0 0 auto}
+.desk-install .share-wa{margin-top:10px}
+.result-actions .share-wa{margin-top:0;min-height:56px}
 .dl-note{margin-top:11px!important;font-size:.82rem!important;text-align:center;color:#bfe9dd!important}
 .desk-dl-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .desk-dl-btns .dl-btn{min-height:54px}
@@ -1078,7 +1083,7 @@ body.kb-open .phone .sticky-result{display:none!important}
     <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></span><span data-t="deskF2">English &amp; Arabic</span></li>
     <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></span><span data-t="deskF3">Private — numbers stay on your device</span></li>
   </ul>
-  <div class="desk-install"><b data-t="dlTitle">Download GulfCalc on your mobile</b><span data-t="dlSub">Free app for Android and iPhone. No app store needed.</span><div class="desk-dl-btns"><button class="dl-btn gold install-action" type="button" data-platform="android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg><span data-t="dlAndroid">Download for Android</span></button><button class="dl-btn install-action" type="button" data-platform="ios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg><span data-t="dlIphone">Download for iPhone</span></button></div></div>
+  <div class="desk-install"><b data-t="dlTitle">Download GulfCalc on your mobile</b><span data-t="dlSub">Free app for Android and iPhone. No app store needed.</span><div class="desk-dl-btns"><button class="dl-btn gold install-action" type="button" data-platform="android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg><span data-t="dlAndroid">Download for Android</span></button><button class="dl-btn install-action" type="button" data-platform="ios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg><span data-t="dlIphone">Download for iPhone</span></button></div><button class="share-wa share-action" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg><span data-t="shareWa">Share on WhatsApp</span></button></div>
 </aside>
 
 <div class="phone" id="phone">
@@ -1153,6 +1158,7 @@ body.kb-open .phone .sticky-result{display:none!important}
       <button class="dl-btn gold install-action" type="button" data-platform="android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg><span data-t="dlAndroid">Download for Android</span></button>
       <button class="dl-btn install-action" type="button" data-platform="ios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg><span data-t="dlIphone">Download for iPhone</span></button>
     </div>
+    <button class="share-wa share-action" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg><span data-t="shareWa">Share on WhatsApp</span></button>
     <p class="dl-note" data-t="dlNote">Free · No sign-up · Works like a real app</p>
   </section>
   <div class="home-trust" aria-hidden="true">
@@ -1185,6 +1191,7 @@ body.kb-open .phone .sticky-result{display:none!important}
     </div>
     <div class="result-actions">
       <button class="btn btn-teal" type="button" data-go="calc" data-t="editNumbers">Edit my numbers</button>
+      <button class="share-wa share-action" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg><span data-t="shareWa">Share on WhatsApp</span></button>
       <button class="btn btn-white" type="button" data-go="tools" data-t="allCalcs">All calculators</button>
       <button class="btn btn-white" type="button" data-go="home" data-t="navHome">Home</button>
     </div>
@@ -1571,7 +1578,7 @@ setInstallBtn:"Install app",setInstalled:"GulfCalc is installed on this device."
 setMoreT:"Help & trust",
 deskTitle1:"GulfCalc is a",deskTitle2:"mobile app.",
 deskSub:"Gratuity, salary, mortgage, VAT, loans, rent vs buy, invoices and profit — designed phone-first for life in the UAE and Saudi Arabia.",
-deskF1:"8 free calculators, instant results",deskF2:"English & Arabic",deskF3:"Private — numbers stay on your device",dlTitle:"Download GulfCalc on your mobile",dlSub:"Free app for Android and iPhone. No app store needed.",dlAndroid:"Download for Android",dlIphone:"Download for iPhone",dlNote:"Free · No sign-up · Works like a real app",
+deskF1:"8 free calculators, instant results",deskF2:"English & Arabic",deskF3:"Private — numbers stay on your device",dlTitle:"Download GulfCalc on your mobile",dlSub:"Free app for Android and iPhone. No app store needed.",dlAndroid:"Download for Android",dlIphone:"Download for iPhone",dlNote:"Free · No sign-up · Works like a real app",shareWa:"Share on WhatsApp",shareText:"GulfCalc — free UAE & Saudi calculators (gratuity, VAT, salary, mortgage and more) in English & Arabic: https://www.getgulfcalc.com/",
 splashGrat:"Gratuity example",installIos:"On iPhone: tap Share, then \u201cAdd to Home Screen\u201d.",installAndroid:"On Android: tap the menu (\u22ee), then \u201cInstall app\u201d.",installDesktop:"Open GulfCalc on your phone, then add it to the home screen.",deskInstallT:"Use it like an app",deskInstall:"Open GulfCalc on your phone, then tap Share → “Add to Home Screen”. No app store needed."});
 Object.assign(T.ar,{rulesChecked:"تم التحقق من القواعد في 1 يناير 2027 من المصادر الرسمية — المعدلات الأساسية دون تغيير: ضريبة الإمارات 5%، وضريبة السعودية 15%، ومعادلات مكافأة نهاية الخدمة كما هي معروضة.",rulesCheckedShort:"تم التحقق في 1 يناير 2027.",g_basicSaudi:"آخر أجر (شهري) — الأساسي + البدلات المنتظمة",g_noteSaudi:"تستخدم المكافأة السعودية آخر أجر لك. إذا استقلت، تستحق فقط نسبة المادة 85 أعلاه (لا شيء إذا كانت الخدمة أقل من سنتين). انتهاء العقد أو الإنهاء يدفع المكافأة كاملة. تأكد من تعريف أجرك وتواريخ خدمتك لدى وزارة الموارد البشرية والتنمية الاجتماعية / صاحب العمل.",s_grossSub:"إجمالي / شهرياً، قبل خصومات التأمينات الاجتماعية / التأمين ضد التعطل",m_ltvWarn:"الدفعة الأولى أقل من 20%: بنوك الإمارات عادة تحدد تمويل المسكن الأول بحد أقصى 80% من القيمة للوافد (85% لمواطن الإمارات)، لذا قد لا يُعتمد هذا التمويل كما هو مدخل. حدود السعودية تختلف — تحقق من بنكك.",m_termWarn:"المدة أكثر من 25 سنة: التمويل العقاري في الإمارات عادة بحد أقصى 25 سنة، لذا تحقق من هذه المدة لدى بنكك.",backTools:"اختر حاسبة أخرى",back:"رجوع",sourceLabel:"المصدر:",navPrivacy:"الخصوصية",navContact:"اتصل بنا",navHome:"الرئيسية",navResult:"النتيجة",heroTry:"جرّب: سنوات الخدمة",
 legalTitle:"الخصوصية والشروط والثقة",legalSub:"قواعد واضحة بلغة بسيطة — نفسها بالعربية والإنجليزية.",
@@ -1601,7 +1608,7 @@ setInstallBtn:"تثبيت التطبيق",setInstalled:"GulfCalc مثبّت عل
 setMoreT:"المساعدة والثقة",
 deskTitle1:"GulfCalc هو",deskTitle2:"تطبيق جوال.",
 deskSub:"مكافأة نهاية الخدمة، الراتب، التمويل العقاري، الضريبة، القروض، الإيجار مقابل الشراء، الفواتير والأرباح — مصمم للجوال أولاً لحياة الإمارات والسعودية.",
-deskF1:"8 حاسبات مجانية، نتائج فورية",deskF2:"العربية والإنجليزية",deskF3:"خصوصية — أرقامك تبقى على جهازك",dlTitle:"حمّل GulfCalc على جوالك",dlSub:"تطبيق مجاني لأندرويد وآيفون. دون الحاجة لمتجر تطبيقات.",dlAndroid:"تحميل لأندرويد",dlIphone:"تحميل لآيفون",dlNote:"مجاني · دون تسجيل · يعمل مثل تطبيق حقيقي",
+deskF1:"8 حاسبات مجانية، نتائج فورية",deskF2:"العربية والإنجليزية",deskF3:"خصوصية — أرقامك تبقى على جهازك",dlTitle:"حمّل GulfCalc على جوالك",dlSub:"تطبيق مجاني لأندرويد وآيفون. دون الحاجة لمتجر تطبيقات.",dlAndroid:"تحميل لأندرويد",dlIphone:"تحميل لآيفون",dlNote:"مجاني · دون تسجيل · يعمل مثل تطبيق حقيقي",shareWa:"شارك عبر واتساب",shareText:"GulfCalc — حاسبات مجانية للإمارات والسعودية (مكافأة نهاية الخدمة، ضريبة القيمة المضافة، الراتب، التمويل العقاري والمزيد) بالعربية والإنجليزية: https://www.getgulfcalc.com/",
 splashGrat:"مثال مكافأة نهاية الخدمة",installIos:"على آيفون: اضغط مشاركة، ثم «إضافة إلى الشاشة الرئيسية».",installAndroid:"على أندرويد: اضغط القائمة (⋮)، ثم «تثبيت التطبيق».",installDesktop:"افتح GulfCalc على جوالك، ثم أضفه إلى الشاشة الرئيسية.",deskInstallT:"استخدمه مثل التطبيق",deskInstall:"افتح GulfCalc على جوالك، ثم اضغط مشاركة ← «إضافة إلى الشاشة الرئيسية». دون الحاجة لمتجر تطبيقات."});
 var lang="en";
 function t(k){return (T[lang]&&T[lang][k])||T.en[k]||k}
@@ -2367,6 +2374,13 @@ function initMobile(){
   if(ib)ib.addEventListener("click",function(){handleInstall("")});
   document.querySelectorAll(".install-action").forEach(function(btn){
     btn.addEventListener("click",function(){handleInstall(btn.getAttribute("data-platform")||"")});
+  });
+  document.querySelectorAll(".share-action").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      buzz();
+      var url="https://wa.me/?text="+encodeURIComponent(t("shareText"));
+      window.open(url,"_blank","noopener");
+    });
   });
   /* hide tab bar + sticky result while the phone keyboard is open */
   if(window.visualViewport){
