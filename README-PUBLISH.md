@@ -14,3 +14,5 @@ vercel.json: cleanUrls, trailingSlash, SW no-cache header, security headers.
 4. Email forwarding (free, Namecheap): Domain > Redirect Email / Email Forwarding: contact@getgulfcalc.com -> user's inbox (ask user which inbox; do not guess). This adds MX records automatically — do not delete them. Note: forwarding receives only; sending as contact@ needs a mailbox/SMTP service later.
 5. Wait DNS (minutes-hours), Vercel auto-issues HTTPS. Verify: https://getgulfcalc.com, /ar/, /gratuity/, /sitemap.xml, /robots.txt, manifest + SW in DevTools, install prompt Android, Add to Home Screen iOS.
 6. Google Search Console: add Domain property getgulfcalc.com, verify via Namecheap TXT record Google gives, submit sitemap.xml. Add Analytics only with user approval + privacy update.
+
+WARNING (2027-01-01): Never insert a <script> before the first </body> in index.html — the invoice-download JS string contains </body></html> earlier than the real page end, and a literal </script> inside that string terminates the main script, dumping raw JS on screen. Service-worker registration must stay in its own script tag after the main script, before the final </body>.
