@@ -1,5 +1,6 @@
 import os, json, html
 BASE="https://www.getgulfcalc.com"; ROOT=os.path.dirname(os.path.abspath(__file__))
+GA="""<!-- Google tag (gtag.js) -->\n<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-W6NBD473"></script>\n<script>\n  window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n</script>\n"""
 calcs=[
 ("gratuity","UAE Gratuity & Saudi End of Service Calculator","حاسبة مكافأة نهاية الخدمة في الإمارات والسعودية","Calculate UAE gratuity (21/30 days basic) and Saudi end-of-service including resignation share. Rules checked 1 Jan 2027.","احسب مكافأة نهاية الخدمة في الإمارات والسعودية بما في ذلك نسبة الاستقالة."),
 ("salary","UAE & Saudi Salary Calculator","حاسبة الراتب في الإمارات والسعودية","Monthly, daily and hourly salary in AED/SAR, gross before GOSI/ILOE deductions.","الراتب الشهري واليومي وبالساعة بالدرهم والريال."),
@@ -15,7 +16,7 @@ def page(lang,slug,title,desc):
     alt_en=f"{BASE}/{slug+'/' if slug else '' }"; alt_ar=f"{BASE}/ar/{slug+'/' if slug else ''}"
     cta="افتح الحاسبة" if ar else "Open calculator"
     home="الرئيسية" if ar else "Home"
-    return f"""<!doctype html><html lang="{lang}" dir="{'rtl' if ar else 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    return f"""<!doctype html><html lang="{lang}" dir="{'rtl' if ar else 'ltr'}"><head>{GA}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} | GulfCalc</title><meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{url}"><link rel="alternate" hreflang="en" href="{alt_en}"><link rel="alternate" hreflang="ar" href="{alt_ar}"><link rel="alternate" hreflang="x-default" href="{alt_en}">
 <meta property="og:title" content="{html.escape(title)} | GulfCalc"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="website">
@@ -36,17 +37,17 @@ for slug,en,ar,den,dar in calcs:
 os.makedirs(os.path.join(ROOT,"ar"),exist_ok=True)
 open(os.path.join(ROOT,"ar","index.html"),"w").write(page("ar","","GulfCalc — حاسبات الإمارات والسعودية","حاسبات مجانية بالعربية والإنجليزية للإمارات والسعودية.").replace("/#","/#"))
 legal={
-"privacy":("Privacy Policy","GulfCalc calculators run in your browser; numbers you enter stay on your device and are not sent to us. If analytics is enabled after launch, it will use privacy-respecting aggregate statistics. Contact: contact@getgulfcalc.com"),
+"privacy":("Privacy Policy","GulfCalc calculators run in your browser; numbers you enter stay on your device and are not sent to us. We use Google Analytics (Google tag) to understand aggregate visits — for example pages viewed, country, device and browser — so we can improve GulfCalc. Google may set cookies or similar identifiers for this measurement. The numbers you enter in calculators are not sent to Google Analytics by us. You can block or delete cookies in your browser settings. Contact: <a href=\"mailto:contact@getgulfcalc.com\">contact@getgulfcalc.com</a>"),
 "terms":("Terms of Use","GulfCalc provides estimates for planning only, not financial, legal or tax advice. Confirm important decisions with the official source (MOHRE, FTA, HRSD, ZATCA, your employer or bank). Rules checked 1 Jan 2027."),
-"contact":("Contact GulfCalc","Email: <a href='mailto:contact@getgulfcalc.com'>contact@getgulfcalc.com</a>"),
+"contact":("Contact GulfCalc","Email: <a href=\"mailto:contact@getgulfcalc.com\">contact@getgulfcalc.com</a></p><p>Found a wrong rate, a broken tool, or a calculator you want added? Please include the calculator name, country (UAE / Saudi), the numbers you entered, and what you expected."),
 }
 for slug,(t,b) in legal.items():
     d=os.path.join(ROOT,slug); os.makedirs(d,exist_ok=True)
-    open(os.path.join(d,"index.html"),"w").write(f"<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>{t} | GulfCalc</title><link rel=canonical href='{BASE}/{slug}/'></head><body style='font-family:system-ui;max-width:720px;margin:auto;padding:32px 20px'><p><a href='/'>GulfCalc Home</a></p><h1>{t}</h1><p>{b}</p></body></html>")
+    open(os.path.join(d,"index.html"),"w").write(f"<!doctype html><html lang=en><head>{GA}<meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>{t} | GulfCalc</title><link rel=canonical href='{BASE}/{slug}/'></head><body style='font-family:system-ui;max-width:720px;margin:auto;padding:32px 20px'><p><a href='/'>GulfCalc Home</a></p><h1>{t}</h1><p>{b}</p></body></html>")
     urls.append(f"{BASE}/{slug}/")
 open(os.path.join(ROOT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f"<url><loc>{u}</loc><changefreq>monthly</changefreq></url>" for u in urls)+"\n</urlset>\n")
 open(os.path.join(ROOT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
-open(os.path.join(ROOT,"sw.js"),"w").write("""const C='gulfcalc-v1';const A=['/','/manifest.webmanifest','/privacy/','/terms/','/contact/'];
+open(os.path.join(ROOT,"sw.js"),"w").write("""const C='gulfcalc-v2';const A=['/','/manifest.webmanifest','/privacy/','/terms/','/contact/'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(C).then(x=>x.put(e.request,c));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('/'))))});
