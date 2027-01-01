@@ -16,3 +16,4 @@ vercel.json: cleanUrls, trailingSlash, SW no-cache header, security headers.
 6. Google Search Console: add Domain property getgulfcalc.com, verify via Namecheap TXT record Google gives, submit sitemap.xml. Google Analytics Google tag GTM-W6NBD473 installed in <head> of every HTML page on 1 Jan 2027 with privacy policy updated (aggregate visits, Google cookies, calculator numbers not sent to GA).
 
 WARNING (2027-01-01): Never insert a <script> before the first </body> in index.html — the invoice-download JS string contains </body></html> earlier than the real page end, and a literal </script> inside that string terminates the main script, dumping raw JS on screen. Service-worker registration must stay in its own script tag after the main script, before the final </body>.
+NOTE (2027-01-01): User asked to remove the “Rules checked 1 Jan 2027” line/pill — do not re-add that stamp to the home page, footer, source lines, SEO pages or terms.

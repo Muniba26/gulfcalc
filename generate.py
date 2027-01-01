@@ -2,7 +2,7 @@ import os, json, html
 BASE="https://www.getgulfcalc.com"; ROOT=os.path.dirname(os.path.abspath(__file__))
 GA="""<!-- Google tag (gtag.js) -->\n<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-W6NBD473"></script>\n<script>\n  window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n</script>\n"""
 calcs=[
-("gratuity","UAE Gratuity & Saudi End of Service Calculator","حاسبة مكافأة نهاية الخدمة في الإمارات والسعودية","Calculate UAE gratuity (21/30 days basic) and Saudi end-of-service including resignation share. Rules checked 1 Jan 2027.","احسب مكافأة نهاية الخدمة في الإمارات والسعودية بما في ذلك نسبة الاستقالة."),
+("gratuity","UAE Gratuity & Saudi End of Service Calculator","حاسبة مكافأة نهاية الخدمة في الإمارات والسعودية","Calculate UAE gratuity (21/30 days basic) and Saudi end-of-service including resignation share.","احسب مكافأة نهاية الخدمة في الإمارات والسعودية بما في ذلك نسبة الاستقالة."),
 ("salary","UAE & Saudi Salary Calculator","حاسبة الراتب في الإمارات والسعودية","Monthly, daily and hourly salary in AED/SAR, gross before GOSI/ILOE deductions.","الراتب الشهري واليومي وبالساعة بالدرهم والريال."),
 ("mortgage","UAE Mortgage Calculator","حاسبة التمويل العقاري في الإمارات","Monthly mortgage payment, total interest, LTV and 50% debt-burden warnings.","القسط الشهري للتمويل العقاري وإجمالي الفائدة."),
 ("vat","UAE & Saudi VAT Calculator","حاسبة ضريبة القيمة المضافة","Add or remove VAT: UAE 5%, Saudi Arabia 15%.","إضافة أو إزالة ضريبة القيمة المضافة: الإمارات 5٪ والسعودية 15٪."),
@@ -24,7 +24,7 @@ def page(lang,slug,title,desc):
 <style>body{{font-family:system-ui,sans-serif;margin:0;background:#f4faf8;color:#123}}main{{max-width:720px;margin:auto;padding:32px 20px}}a.btn{{display:inline-block;background:#0b7a68;color:#fff;padding:14px 22px;border-radius:14px;text-decoration:none;font-weight:700}}</style></head>
 <body><main><p><a href="/{'ar/' if ar else ''}">GulfCalc</a> · {home}</p><h1>{html.escape(title)}</h1><p>{html.escape(desc)}</p>
 <p><a class="btn" href="/#{slug}">{cta}</a></p>
-<p>{'تقديرات للتخطيط فقط، وليست نصيحة مالية أو قانونية أو ضريبية. تم التحقق من القواعد في 1 يناير 2027.' if ar else 'Estimates for planning only, not financial, legal or tax advice. Rules checked 1 Jan 2027.'}</p>
+<p>{'تقديرات للتخطيط فقط، وليست نصيحة مالية أو قانونية أو ضريبية.' if ar else 'Estimates for planning only, not financial, legal or tax advice.'}</p>
 <p><a href="{alt_ar if not ar else alt_en}">{'العربية' if not ar else 'English'}</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></p>
 </main><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');</script></body></html>"""
 urls=[BASE+"/",BASE+"/ar/"]
@@ -38,7 +38,7 @@ os.makedirs(os.path.join(ROOT,"ar"),exist_ok=True)
 open(os.path.join(ROOT,"ar","index.html"),"w").write(page("ar","","GulfCalc — حاسبات الإمارات والسعودية","حاسبات مجانية بالعربية والإنجليزية للإمارات والسعودية.").replace("/#","/#"))
 legal={
 "privacy":("Privacy Policy","GulfCalc calculators run in your browser; numbers you enter stay on your device and are not sent to us. We use Google Analytics (Google tag) to understand aggregate visits — for example pages viewed, country, device and browser — so we can improve GulfCalc. Google may set cookies or similar identifiers for this measurement. The numbers you enter in calculators are not sent to Google Analytics by us. You can block or delete cookies in your browser settings. Contact: <a href=\"mailto:contact@getgulfcalc.com\">contact@getgulfcalc.com</a>"),
-"terms":("Terms of Use","GulfCalc provides estimates for planning only, not financial, legal or tax advice. Confirm important decisions with the official source (MOHRE, FTA, HRSD, ZATCA, your employer or bank). Rules checked 1 Jan 2027."),
+"terms":("Terms of Use","GulfCalc provides estimates for planning only, not financial, legal or tax advice. Confirm important decisions with the official source (MOHRE, FTA, HRSD, ZATCA, your employer or bank)."),
 "contact":("Contact GulfCalc","Email: <a href=\"mailto:contact@getgulfcalc.com\">contact@getgulfcalc.com</a></p><p>Found a wrong rate, a broken tool, or a calculator you want added? Please include the calculator name, country (UAE / Saudi), the numbers you entered, and what you expected."),
 }
 for slug,(t,b) in legal.items():
@@ -47,7 +47,7 @@ for slug,(t,b) in legal.items():
     urls.append(f"{BASE}/{slug}/")
 open(os.path.join(ROOT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f"<url><loc>{u}</loc><changefreq>monthly</changefreq></url>" for u in urls)+"\n</urlset>\n")
 open(os.path.join(ROOT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
-open(os.path.join(ROOT,"sw.js"),"w").write("""const C='gulfcalc-v3';const A=['/','/manifest.webmanifest','/privacy/','/terms/','/contact/'];
+open(os.path.join(ROOT,"sw.js"),"w").write("""const C='gulfcalc-v4';const A=['/','/manifest.webmanifest','/privacy/','/terms/','/contact/'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(C).then(x=>x.put(e.request,c));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('/'))))});
