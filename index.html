@@ -1068,6 +1068,16 @@ body.kb-open .phone .sticky-result{display:none!important}
 .desk-dl-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .desk-dl-btns .dl-btn{min-height:54px}
 @media(max-width:380px){.dl-btns{grid-template-columns:1fr}}
+
+/* ===== fix 2027-01-01: download card is Home-only; result bar never covers content ===== */
+body:not([data-screen="home"]) .dl-card{display:none!important}
+/* Copy-result bar sits in the app layout between the scroll area and the
+   bottom tabs (DOM order already places it there), so it can never float
+   over calculator fields on any screen size. */
+.phone .sticky-result{position:relative;inset-inline:auto;bottom:auto;flex:none;
+ margin:8px 12px 0;z-index:55}
+body[data-screen="calc"] .app-scroll{padding-bottom:26px}
+.phone .toast{bottom:calc(var(--nav-lift) + 168px)}
 </style>
 <link rel="canonical" href="https://www.getgulfcalc.com/"><link rel="alternate" hreflang="en" href="https://www.getgulfcalc.com/"><link rel="alternate" hreflang="ar" href="https://www.getgulfcalc.com/ar/"><meta property="og:title" content="GulfCalc — UAE & Saudi Calculators"><meta property="og:description" content="Free English and Arabic calculators for UAE and Saudi Arabia: gratuity, salary, mortgage, VAT, loan EMI, rent vs buy, invoice, profit margin."><meta property="og:url" content="https://www.getgulfcalc.com/"><link rel="icon" type="image/svg+xml" href="/icon.svg"></head>
 <body data-screen="home">
@@ -2405,6 +2415,8 @@ function initMobile(){
   }
   /* deep links: #tools, #vat, #gratuity, #privacy … open the right screen */
   var hash=(location.hash||"").slice(1);
+  var HASH_ALIAS={"loan-emi":"emi","rent-vs-buy":"rentbuy","profit-margin":"profit"};
+  if(HASH_ALIAS[hash])hash=HASH_ALIAS[hash];
   if(TOOLS.indexOf(hash)>-1){openTool(hash,false);showScreen("calc",{replace:true})}
   else if(hash==="tools")showScreen("tools",{replace:true});
   else if(hash==="privacy"||hash==="terms"||hash==="contact"||hash==="faq"||hash==="why"){

@@ -17,3 +17,4 @@ vercel.json: cleanUrls, trailingSlash, SW no-cache header, security headers.
 
 WARNING (2027-01-01): Never insert a <script> before the first </body> in index.html — the invoice-download JS string contains </body></html> earlier than the real page end, and a literal </script> inside that string terminates the main script, dumping raw JS on screen. Service-worker registration must stay in its own script tag after the main script, before the final </body>.
 NOTE (2027-01-01): User asked to remove the “Rules checked 1 Jan 2027” line/pill — do not re-add that stamp to the home page, footer, source lines, SEO pages or terms.
+NOTE (2027-01-01): Download/Share card is Home-only — never show it on calculator/tools/result/settings screens. Copy-result bar must stay in the app layout (not floating) so it never covers calculator fields. Deep-link aliases loan-emi/rent-vs-buy/profit-margin map to emi/rentbuy/profit.
