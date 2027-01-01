@@ -1045,6 +1045,17 @@ body.kb-open .phone .sticky-result{display:none!important}
  .splash{animation:splashAutoHide .3s ease .25s forwards}
  .splash-photo,.splash-float,.splash-card,.splash-tag2{animation:none!important}
 }
+.dl-card{margin-top:14px;background:linear-gradient(145deg,#063f35,#0b7a68);color:#fff;border-radius:22px;padding:20px;box-shadow:0 16px 34px rgba(6,63,53,.28)}
+.dl-card h2{font-size:1.28rem;line-height:1.25;margin:0 0 6px;color:#fff}
+.dl-card p{margin:0;color:#d9f3ec;font-size:.94rem;line-height:1.5}
+.dl-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.dl-btn{border:0;border-radius:15px;min-height:58px;padding:12px 10px;background:#fff;color:#063f35;font-weight:800;font-size:.98rem;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.dl-btn.gold{background:linear-gradient(140deg,#fbbf24,#f59e0b);color:#3a2403}
+.dl-btn svg{width:21px;height:21px;flex:0 0 auto}
+.dl-note{margin-top:11px!important;font-size:.82rem!important;text-align:center;color:#bfe9dd!important}
+.desk-dl-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.desk-dl-btns .dl-btn{min-height:54px}
+@media(max-width:380px){.dl-btns{grid-template-columns:1fr}}
 </style>
 <link rel="canonical" href="https://getgulfcalc.com/"><link rel="alternate" hreflang="en" href="https://getgulfcalc.com/"><link rel="alternate" hreflang="ar" href="https://getgulfcalc.com/ar/"><meta property="og:title" content="GulfCalc — UAE & Saudi Calculators"><meta property="og:description" content="Free English and Arabic calculators for UAE and Saudi Arabia: gratuity, salary, mortgage, VAT, loan EMI, rent vs buy, invoice, profit margin."><meta property="og:url" content="https://getgulfcalc.com/"><link rel="icon" type="image/svg+xml" href="/icon.svg"></head>
 <body data-screen="home">
@@ -1056,10 +1067,10 @@ body.kb-open .phone .sticky-result{display:none!important}
   <p data-t="deskSub">Gratuity, salary, mortgage, VAT, loans, rent vs buy, invoices and profit — designed phone-first for life in the UAE and Saudi Arabia.</p>
   <ul class="desk-feats">
     <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></span><span data-t="deskF1">8 free calculators, instant results</span></li>
-    <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></span><span data-t="deskF2">English &amp; Arabic, full right-to-left</span></li>
+    <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></span><span data-t="deskF2">English &amp; Arabic</span></li>
     <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></span><span data-t="deskF3">Private — numbers stay on your device</span></li>
   </ul>
-  <div class="desk-install"><b data-t="deskInstallT">Use it like an app</b><span data-t="deskInstall">Open GulfCalc on your phone, then tap Share → “Add to Home Screen”. It opens full-screen with its own icon, no app store needed.</span></div>
+  <div class="desk-install"><b data-t="dlTitle">Download GulfCalc on your mobile</b><span data-t="dlSub">Free app for Android and iPhone. No app store needed — it opens full-screen with its own icon.</span><div class="desk-dl-btns"><button class="dl-btn gold install-action" type="button" data-platform="android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg><span data-t="dlAndroid">Download for Android</span></button><button class="dl-btn install-action" type="button" data-platform="ios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg><span data-t="dlIphone">Download for iPhone</span></button></div></div>
 </aside>
 
 <div class="phone" id="phone">
@@ -1127,6 +1138,15 @@ body.kb-open .phone .sticky-result{display:none!important}
     <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
   </div>
   <button class="btn btn-teal home-all" type="button" id="homeAllBtn"><span data-t="homeAll">All 8 calculators</span><span aria-hidden="true">→</span></button>
+  <section class="dl-card" aria-label="Download GulfCalc">
+    <h2 data-t="dlTitle">Download GulfCalc on your mobile</h2>
+    <p data-t="dlSub">Free app for Android and iPhone. No app store needed — it opens full-screen with its own icon.</p>
+    <div class="dl-btns">
+      <button class="dl-btn gold install-action" type="button" data-platform="android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg><span data-t="dlAndroid">Download for Android</span></button>
+      <button class="dl-btn install-action" type="button" data-platform="ios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg><span data-t="dlIphone">Download for iPhone</span></button>
+    </div>
+    <p class="dl-note" data-t="dlNote">Free · No sign-up · Works like a real app</p>
+  </section>
   <div class="home-trust" aria-hidden="true">
     <span data-t="trust1">Rules checked 1 Jan 2027 · official sources</span>
     <span data-t="trust2">No sign-up</span>
@@ -1205,7 +1225,7 @@ body.kb-open .phone .sticky-result{display:none!important}
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></div>
         <h3 data-t="why2t">English &amp; Arabic</h3>
-        <p data-t="why2p">One tap switches the whole site to Arabic with full right-to-left layout — same tools, same answers.</p>
+        <p data-t="why2p">One tap switches the whole site to Arabic — same tools, same answers.</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
@@ -1348,7 +1368,7 @@ en:{
  whyTitle:"Made for the Gulf, not copied from elsewhere",
  whySub:"Rates and rules follow official UAE and Saudi sources, in the two languages people here actually use.",
  why1t:"Official rules",why1p:"UAE gratuity follows Federal Decree-Law No. 33 of 2021. VAT is 5% in the UAE and 15% in Saudi Arabia, per the FTA and ZATCA. Rules checked 1 Jan 2027 — core rates and formulas unchanged.",
- why2t:"English & Arabic",why2p:"One tap switches the whole site to Arabic with full right-to-left layout — same tools, same answers.",
+ why2t:"English & Arabic",why2p:"One tap switches the whole site to Arabic — same tools, same answers.",
  why3t:"Private by design",why3p:"No account, no sign-up, no tracking of your numbers. Every calculation happens in your browser only.",
  faqTitle:"Common questions",srcTitle:"Official sources",
  srcUae:"UAE Government portal — employment",srcFta:"UAE Federal Tax Authority — VAT 5%",srcZatca:"Saudi ZATCA — VAT 15%",
@@ -1443,7 +1463,7 @@ ar:{
  whyTitle:"مصممة للخليج، وليست منسوخة من مكان آخر",
  whySub:"المعدلات والقواعد تتبع المصادر الرسمية الإماراتية والسعودية، باللغتين اللتين يستخدمهما الناس هنا فعلياً.",
  why1t:"قواعد رسمية",why1p:"مكافأة نهاية الخدمة في الإمارات تتبع المرسوم بقانون اتحادي رقم 33 لسنة 2021. ضريبة القيمة المضافة 5% في الإمارات و15% في السعودية، وفق الهيئة الاتحادية للضرائب وهيئة الزكاة والضريبة والجمارك. تم التحقق من القواعد في 1 يناير 2027 — المعدلات والمعادلات الأساسية دون تغيير.",
- why2t:"العربية والإنجليزية",why2p:"ضغطة واحدة تحوّل الموقع بالكامل إلى العربية مع تخطيط كامل من اليمين إلى اليسار — نفس الأدوات، نفس النتائج.",
+ why2t:"العربية والإنجليزية",why2p:"ضغطة واحدة تحوّل الموقع بالكامل إلى العربية — نفس الأدوات، نفس النتائج.",
  why3t:"خصوصية بالتصميم",why3p:"لا حساب، لا تسجيل، لا تتبع لأرقامك. كل عملية حسابية تتم في متصفحك فقط.",
  faqTitle:"أسئلة شائعة",srcTitle:"المصادر الرسمية",
  srcUae:"البوابة الرسمية لحكومة الإمارات — العمل",srcFta:"الهيئة الاتحادية للضرائب — ضريبة 5%",srcZatca:"هيئة الزكاة والضريبة والجمارك — ضريبة 15%",
@@ -1542,7 +1562,7 @@ setInstallBtn:"Install app",setInstalled:"GulfCalc is installed on this device."
 setMoreT:"Help & trust",
 deskTitle1:"GulfCalc is a",deskTitle2:"mobile app.",
 deskSub:"Gratuity, salary, mortgage, VAT, loans, rent vs buy, invoices and profit — designed phone-first for life in the UAE and Saudi Arabia.",
-deskF1:"8 free calculators, instant results",deskF2:"English & Arabic, full right-to-left",deskF3:"Private — numbers stay on your device",
+deskF1:"8 free calculators, instant results",deskF2:"English & Arabic",deskF3:"Private — numbers stay on your device",dlTitle:"Download GulfCalc on your mobile",dlSub:"Free app for Android and iPhone. No app store needed — it opens full-screen with its own icon.",dlAndroid:"Download for Android",dlIphone:"Download for iPhone",dlNote:"Free · No sign-up · Works like a real app",
 splashGrat:"Gratuity example",installIos:"On iPhone: tap Share, then \u201cAdd to Home Screen\u201d.",installAndroid:"On Android: tap the menu (\u22ee), then \u201cInstall app\u201d.",installDesktop:"Open GulfCalc on your phone, then add it to the home screen.",deskInstallT:"Use it like an app",deskInstall:"Open GulfCalc on your phone, then tap Share → “Add to Home Screen”. It opens full-screen with its own icon, no app store needed."});
 Object.assign(T.ar,{rulesChecked:"تم التحقق من القواعد في 1 يناير 2027 من المصادر الرسمية — المعدلات الأساسية دون تغيير: ضريبة الإمارات 5%، وضريبة السعودية 15%، ومعادلات مكافأة نهاية الخدمة كما هي معروضة.",rulesCheckedShort:"تم التحقق في 1 يناير 2027.",g_basicSaudi:"آخر أجر (شهري) — الأساسي + البدلات المنتظمة",g_noteSaudi:"تستخدم المكافأة السعودية آخر أجر لك. إذا استقلت، تستحق فقط نسبة المادة 85 أعلاه (لا شيء إذا كانت الخدمة أقل من سنتين). انتهاء العقد أو الإنهاء يدفع المكافأة كاملة. تأكد من تعريف أجرك وتواريخ خدمتك لدى وزارة الموارد البشرية والتنمية الاجتماعية / صاحب العمل.",s_grossSub:"إجمالي / شهرياً، قبل خصومات التأمينات الاجتماعية / التأمين ضد التعطل",m_ltvWarn:"الدفعة الأولى أقل من 20%: بنوك الإمارات عادة تحدد تمويل المسكن الأول بحد أقصى 80% من القيمة للوافد (85% لمواطن الإمارات)، لذا قد لا يُعتمد هذا التمويل كما هو مدخل. حدود السعودية تختلف — تحقق من بنكك.",m_termWarn:"المدة أكثر من 25 سنة: التمويل العقاري في الإمارات عادة بحد أقصى 25 سنة، لذا تحقق من هذه المدة لدى بنكك.",backTools:"اختر حاسبة أخرى",back:"رجوع",sourceLabel:"المصدر:",navPrivacy:"الخصوصية",navContact:"اتصل بنا",navHome:"الرئيسية",navResult:"النتيجة",heroTry:"جرّب: سنوات الخدمة",
 legalTitle:"الخصوصية والشروط والثقة",legalSub:"قواعد واضحة بلغة بسيطة — نفسها بالعربية والإنجليزية.",
@@ -1572,7 +1592,7 @@ setInstallBtn:"تثبيت التطبيق",setInstalled:"GulfCalc مثبّت عل
 setMoreT:"المساعدة والثقة",
 deskTitle1:"GulfCalc هو",deskTitle2:"تطبيق جوال.",
 deskSub:"مكافأة نهاية الخدمة، الراتب، التمويل العقاري، الضريبة، القروض، الإيجار مقابل الشراء، الفواتير والأرباح — مصمم للجوال أولاً لحياة الإمارات والسعودية.",
-deskF1:"8 حاسبات مجانية، نتائج فورية",deskF2:"العربية والإنجليزية، من اليمين لليسار بالكامل",deskF3:"خصوصية — أرقامك تبقى على جهازك",
+deskF1:"8 حاسبات مجانية، نتائج فورية",deskF2:"العربية والإنجليزية",deskF3:"خصوصية — أرقامك تبقى على جهازك",dlTitle:"حمّل GulfCalc على جوالك",dlSub:"تطبيق مجاني لأندرويد وآيفون. دون الحاجة لمتجر تطبيقات — يفتح بملء الشاشة بأيقونته الخاصة.",dlAndroid:"تحميل لأندرويد",dlIphone:"تحميل لآيفون",dlNote:"مجاني · دون تسجيل · يعمل مثل تطبيق حقيقي",
 splashGrat:"مثال مكافأة نهاية الخدمة",installIos:"على آيفون: اضغط مشاركة، ثم «إضافة إلى الشاشة الرئيسية».",installAndroid:"على أندرويد: اضغط القائمة (⋮)، ثم «تثبيت التطبيق».",installDesktop:"افتح GulfCalc على جوالك، ثم أضفه إلى الشاشة الرئيسية.",deskInstallT:"استخدمه مثل التطبيق",deskInstall:"افتح GulfCalc على جوالك، ثم اضغط مشاركة ← «إضافة إلى الشاشة الرئيسية». يفتح بملء الشاشة بأيقونته الخاصة، دون الحاجة لمتجر تطبيقات."});
 var lang="en";
 function t(k){return (T[lang]&&T[lang][k])||T.en[k]||k}
@@ -2321,19 +2341,23 @@ function initMobile(){
   var ib=$("installBtn");
   var standalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
   if(ib&&standalone){ib.textContent=t("setInstalled");ib.disabled=true}
-  if(ib)ib.addEventListener("click",function(){
+  function handleInstall(platform){
     buzz();
-    if(deferredInstall){
+    if(standalone){toast(t("setInstalled"));return}
+    if(platform!=="ios"&&deferredInstall){
       deferredInstall["prompt"]();
       deferredInstall.userChoice.then(function(){deferredInstall=null});
-    }else if(standalone){
-      toast(t("setInstalled"));
-    }else{
-      var ua=navigator.userAgent||"";
-      toast(/iphone|ipad|ipod/i.test(ua)?t("installIos"):
-            /android/i.test(ua)?t("installAndroid"):t("installDesktop"));
-      scrollAppTo(ib.parentElement);
+      return;
     }
+    var ua=navigator.userAgent||"";
+    if(platform==="ios")toast(t("installIos"));
+    else if(platform==="android")toast(t("installAndroid"));
+    else toast(/iphone|ipad|ipod/i.test(ua)?t("installIos"):
+            /android/i.test(ua)?t("installAndroid"):t("installDesktop"));
+  }
+  if(ib)ib.addEventListener("click",function(){handleInstall("")});
+  document.querySelectorAll(".install-action").forEach(function(btn){
+    btn.addEventListener("click",function(){handleInstall(btn.getAttribute("data-platform")||"")});
   });
   /* hide tab bar + sticky result while the phone keyboard is open */
   if(window.visualViewport){
