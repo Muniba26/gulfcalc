@@ -1959,7 +1959,7 @@ function downloadInvoice(){
     "<table><tr><th>"+t("i_item")+"</th><th>"+t("i_qty")+"</th><th>"+t("i_price")+"</th><th>"+t("i_total")+"</th></tr>"+rows+"</table>"+
     '<div class="tot"><div><span>'+t("i_sub")+"</span><span>"+fmt2(d.sub,d.cur)+"</span></div>"+
     "<div><span>"+t("i_vat")+" ("+d.rate+"%)</span><span>"+fmt2(d.vat,d.cur)+"</span></div>"+
-    '<div class="grand"><span>'+t("i_total")+"</span><span>"+fmt2(d.total,d.cur)+"</span></div></div><script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js'));</script></body></html>";
+    '<div class="grand"><span>'+t("i_total")+"</span><span>"+fmt2(d.total,d.cur)+"</span></div></div></body></html>";
   var blob=new Blob([html],{type:"text/html"});
   var a=document.createElement("a");
   a.href=URL.createObjectURL(blob);
@@ -2375,5 +2375,6 @@ applyLang("en");
 heroMotion();
 initMobile();
 </script>
+<script>if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js')});</script>
 </body>
 </html>
