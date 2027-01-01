@@ -1,5 +1,5 @@
 import os, json, html
-BASE="https://getgulfcalc.com"; ROOT=os.path.dirname(os.path.abspath(__file__))
+BASE="https://www.getgulfcalc.com"; ROOT=os.path.dirname(os.path.abspath(__file__))
 calcs=[
 ("gratuity","UAE Gratuity & Saudi End of Service Calculator","حاسبة مكافأة نهاية الخدمة في الإمارات والسعودية","Calculate UAE gratuity (21/30 days basic) and Saudi end-of-service including resignation share. Rules checked 1 Jan 2027.","احسب مكافأة نهاية الخدمة في الإمارات والسعودية بما في ذلك نسبة الاستقالة."),
 ("salary","UAE & Saudi Salary Calculator","حاسبة الراتب في الإمارات والسعودية","Monthly, daily and hourly salary in AED/SAR, gross before GOSI/ILOE deductions.","الراتب الشهري واليومي وبالساعة بالدرهم والريال."),
@@ -11,8 +11,8 @@ calcs=[
 ("profit-margin","Profit Margin Calculator","حاسبة هامش الربح","Profit per unit, margin and markup for anything you sell.","الربح لكل وحدة وهامش الربح ونسبة الزيادة."),
 ]
 def page(lang,slug,title,desc):
-    ar=lang=="ar"; url=f"{BASE}/{'ar/' if ar else ''}{slug}/"
-    alt_en=f"{BASE}/{slug}/"; alt_ar=f"{BASE}/ar/{slug}/"
+    ar=lang=="ar"; url=f"{BASE}/{'ar/' if ar else ''}{slug+'/' if slug else ''}"
+    alt_en=f"{BASE}/{slug+'/' if slug else '' }"; alt_ar=f"{BASE}/ar/{slug+'/' if slug else ''}"
     cta="افتح الحاسبة" if ar else "Open calculator"
     home="الرئيسية" if ar else "Home"
     return f"""<!doctype html><html lang="{lang}" dir="{'rtl' if ar else 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -38,7 +38,7 @@ open(os.path.join(ROOT,"ar","index.html"),"w").write(page("ar","","GulfCalc — 
 legal={
 "privacy":("Privacy Policy","GulfCalc calculators run in your browser; numbers you enter stay on your device and are not sent to us. If analytics is enabled after launch, it will use privacy-respecting aggregate statistics. Contact: contact@getgulfcalc.com"),
 "terms":("Terms of Use","GulfCalc provides estimates for planning only, not financial, legal or tax advice. Confirm important decisions with the official source (MOHRE, FTA, HRSD, ZATCA, your employer or bank). Rules checked 1 Jan 2027."),
-"contact":("Contact GulfCalc","Email: contact@getgulfcalc.com (free forwarding to be activated after DNS approval)."),
+"contact":("Contact GulfCalc","Email: <a href='mailto:contact@getgulfcalc.com'>contact@getgulfcalc.com</a>"),
 }
 for slug,(t,b) in legal.items():
     d=os.path.join(ROOT,slug); os.makedirs(d,exist_ok=True)
