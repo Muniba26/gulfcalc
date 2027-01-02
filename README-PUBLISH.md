@@ -19,3 +19,7 @@ WARNING (2027-01-01): Never insert a <script> before the first </body> in index.
 NOTE (2027-01-01): User asked to remove the “Rules checked 1 Jan 2027” line/pill — do not re-add that stamp to the home page, footer, source lines, SEO pages or terms.
 NOTE (2027-01-01): Download/Share card is Home-only — never show it on calculator/tools/result/settings screens. Copy-result bar must stay in the app layout (not floating) so it never covers calculator fields. Deep-link aliases loan-emi/rent-vs-buy/profit-margin map to emi/rentbuy/profit.
 - 2027-01-02: "How employment ends" tabs (Contract ended / I resigned) are visible and fully clickable in BOTH UAE and Saudi (user correction 2027-01-02, never greyed/disabled/hidden); UAE result is the same either way per official rules, Saudi resignation share applies only in Saudi. PNG icons 192/512 + favicon.ico are served by api/icon.js via vercel.json rewrites (binary PNGs cannot go through the text-only GitHub push; do not remove the rewrites or icons 404). SW cache gulfcalc-v6.
+
+
+## Brand 2027-01-02 fresh-family
+OG image: /og-image.jpg 1200x630 served by api/og.js rewrite (do not remove). Icon: orange+green overlapping circles, white keypad squares; api/icon.js serves 180/192/512 + favicon; /apple-touch-icon.png rewrite. SW gulfcalc-v7.
